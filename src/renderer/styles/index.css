@@ -239,11 +239,35 @@ body {
 }
 
 .note-card.pinned::before {
-  content: '📌';
+  content: '';
   position: absolute;
   top: 8px;
   right: 8px;
   font-size: 14px;
+}
+
+.pin-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.note-card:hover .pin-btn,
+.note-card.pinned .pin-btn {
+  opacity: 1;
+}
+
+.pin-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.note-card.pinned .pin-btn {
+  filter: drop-shadow(0 0 2px rgba(255, 193, 7, 0.8));
 }
 
 .note-card-header {
@@ -423,6 +447,32 @@ body {
   color: var(--color-text-secondary);
   margin-bottom: 8px;
   display: block;
+}
+
+.editor-stats {
+  display: flex;
+  gap: 16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+}
+
+.highlight {
+  background: #ffeb3b;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #000;
+  font-weight: 500;
+}
+
+.dark .highlight {
+  background: #ffc107;
 }
 
 .color-option {

@@ -95,6 +95,11 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
         />
       </div>
 
+      <div className="editor-stats">
+        <span className="stat-item">字数: {(title + content).replace(/\s/g, '').length}</span>
+        <span className="stat-item">字符数: {(title + content).length}</span>
+      </div>
+
       <div className="color-picker">
         <span className="color-picker-label">颜色:</span>
         {colors.map(c => (
