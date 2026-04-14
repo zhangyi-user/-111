@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { Note, NoteColor } from '@shared/types'
 
 interface EditorProps {
@@ -9,20 +9,20 @@ interface EditorProps {
 
 const colors: NoteColor[] = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'gray']
 
+function getCharCount(text: string): number {
+  return text.length
+}
+
+function getWordCount(text: string): number {
+  const cleanText = text.replace(/\s/g, '')
+  return cleanText.length
+}
+
 export default function Editor({ note, onSave, onClose }: EditorProps) {
   const [title, setTitle] = useState(note.title)
   const [content, setContent] = useState(note.content)
   const [color, setColor] = useState<NoteColor>(note.color)
   const [isPinned, setIsPinned] = useState(note.isPinned)
-
-  const getWordCount = (text: string) => {
-    const chineseChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length
-    const englishWords = text.replace(/[\u4e00-\u9fa5]/g, ' ').trim().split(/\s+/).filter(w => w).length
-    return chineseChars + englishWords
-  }
-
-  const charCount = content.length
-  const wordCount = getWordCount(content)
 
   useEffect(() => {
     setTitle(note.title)
@@ -30,6 +30,14 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
     setColor(note.color)
     setIsPinned(note.isPinned)
   }, [note])
+
+  const stats = useMemo(() => {
+    const fullText = title + content
+    return {
+      charCount: getCharCount(fullText),
+      wordCount: getWordCount(fullText)
+    }
+  }, [title, content])
 
   const handleSave = useCallback(() => {
     onSave({
@@ -105,10 +113,6 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
       </div>
 
       <div className="editor-footer">
-        <div className="word-count">
-          <span>字数: {wordCount}</span>
-          <span>字符: {charCount}</span>
-        </div>
         <div className="color-picker">
           <span className="color-picker-label">颜色:</span>
           {colors.map(c => (
@@ -118,6 +122,11 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
               onClick={() => setColor(c)}
             />
           ))}
+        </div>
+        <div className="word-count">
+          <span>字数: {stats.wordCount}</span>
+          <span className="count-separator">|</span>
+          <span>字符: {stats.charCount}</span>
         </div>
       </div>
     </div>

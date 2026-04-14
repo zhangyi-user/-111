@@ -239,42 +239,7 @@ body {
 }
 
 .note-card.pinned::before {
-  content: '📌';
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font-size: 14px;
-}
-
-.pin-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 4px;
-  opacity: 0.5;
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-.pin-btn:hover {
-  opacity: 1;
-  transform: scale(1.2);
-}
-
-.pin-btn.pinned {
-  opacity: 1;
-}
-
-.highlight {
-  background: #ffeb3b;
-  color: #000;
-  padding: 0 2px;
-  border-radius: 2px;
-}
-
-.dark .highlight {
-  background: #f9a825;
-  color: #000;
+  content: '';
 }
 
 .note-card-header {
@@ -282,6 +247,38 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 8px;
+}
+
+.pin-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  opacity: 0.5;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.pin-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.pin-btn.active {
+  opacity: 1;
+}
+
+.search-highlight {
+  background: #ffeb3b;
+  color: #000;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.dark .search-highlight {
+  background: #ffc107;
+  color: #000;
 }
 
 .note-title {
@@ -442,13 +439,6 @@ body {
   border-color: var(--color-primary);
 }
 
-.color-picker {
-  display: flex;
-  gap: 8px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--color-border);
-}
-
 .editor-footer {
   display: flex;
   justify-content: space-between;
@@ -457,37 +447,21 @@ body {
   border-top: 1px solid var(--color-border);
 }
 
-.word-count {
-  display: flex;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--color-text-secondary);
-}
-
-.word-count span {
-  padding: 4px 8px;
-  background: var(--color-bg);
-  border-radius: var(--radius-sm);
-}
-
-.editor-footer .color-picker {
+.color-picker {
   display: flex;
   gap: 8px;
-  padding: 0;
-  border-top: none;
   align-items: center;
 }
 
 .color-picker-label {
   font-size: 12px;
   color: var(--color-text-secondary);
-  margin-bottom: 8px;
   display: block;
 }
 
 .color-option {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   cursor: pointer;
@@ -499,6 +473,18 @@ body {
 
 .color-option.active {
   border-color: var(--color-text);
+}
+
+.word-count {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-separator {
+  opacity: 0.5;
 }
 
 .empty-state {

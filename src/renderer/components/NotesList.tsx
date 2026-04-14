@@ -4,39 +4,39 @@ interface NotesListProps {
   notes: Note[]
   viewMode: 'grid' | 'list'
   selectedNote: Note | null
-  searchQuery?: string
   onSelectNote: (note: Note) => void
   onCreateNote: () => void
-  onTogglePin?: (id: string) => void
+  onTogglePin: (note: Note) => void
+  searchQuery?: string
+}
+
+function HighlightText({ text, query }: { text: string; query: string }) {
+  if (!query.trim()) return <>{text}</>
+  
+  const parts = text.split(new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
+  
+  return (
+    <>
+      {parts.map((part, i) => 
+        part.toLowerCase() === query.toLowerCase() ? (
+          <span key={i} className="search-highlight">{part}</span>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  )
 }
 
 export default function NotesList({
   notes,
   viewMode,
   selectedNote,
-  searchQuery = '',
   onSelectNote,
   onCreateNote,
-  onTogglePin
+  onTogglePin,
+  searchQuery = ''
 }: NotesListProps) {
-  const highlightText = (text: string, query: string) => {
-    if (!query) return text
-    
-    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi')
-    const parts = text.split(regex)
-    
-    return parts.map((part, index) => {
-      if (part.toLowerCase() === query.toLowerCase()) {
-        return <span key={index} className="highlight">{part}</span>
-      }
-      return part
-    })
-  }
-
-  const handlePinClick = (e: React.MouseEvent, noteId: string) => {
-    e.stopPropagation()
-    onTogglePin?.(noteId)
-  }
   if (notes.length === 0) {
     return (
       <div className="notes-container">
@@ -58,16 +58,31 @@ export default function NotesList({
             onClick={() => onSelectNote(note)}
           >
             <div className="note-card-header">
-              <div className="note-title">{highlightText(note.title || '无标题', searchQuery)}</div>
-              <button 
-                className={`pin-btn ${note.isPinned ? 'pinned' : ''}`}
-                onClick={(e) => handlePinClick(e, note.id)}
+              <div className="note-title">
+                {searchQuery ? (
+                  <HighlightText text={note.title || '无标题'} query={searchQuery} />
+                ) : (
+                  note.title || '无标题'
+                )}
+              </div>
+              <button
+                className={`pin-btn ${note.isPinned ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onTogglePin(note)
+                }}
                 title={note.isPinned ? '取消置顶' : '置顶'}
               >
                 📌
               </button>
             </div>
-            <div className="note-content">{highlightText(note.content || '暂无内容', searchQuery)}</div>
+            <div className="note-content">
+              {searchQuery ? (
+                <HighlightText text={note.content || '暂无内容'} query={searchQuery} />
+              ) : (
+                note.content || '暂无内容'
+              )}
+            </div>
             <div className="note-date">
               {new Date(note.updatedAt).toLocaleString()}
             </div>
