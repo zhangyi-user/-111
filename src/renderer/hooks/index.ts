@@ -1,44 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Note, NoteColor, AppSettings } from '@shared/types'
 
-const mockNotes: Note[] = [
-  {
-    id: 'note-1',
-    title: '欢迎使用便签应用',
-    content: '这是一个桌面便签应用，支持搜索、置顶功能测试',
-    color: 'blue',
-    isPinned: true,
-    isDeleted: false,
-    createdAt: Date.now() - 86400000,
-    updatedAt: Date.now() - 3600000,
-    order: 1
-  },
-  {
-    id: 'note-2',
-    title: '功能测试',
-    content: '搜索高亮功能测试：搜索关键字高亮显示',
-    color: 'yellow',
-    isPinned: false,
-    isDeleted: false,
-    createdAt: Date.now() - 43200000,
-    updatedAt: Date.now() - 1800000,
-    order: 2
-  },
-  {
-    id: 'note-3',
-    title: '工作备忘录',
-    content: '1. 完成项目文档\n2. 代码审查\n3. 测试验证功能',
-    color: 'green',
-    isPinned: false,
-    isDeleted: false,
-    createdAt: Date.now() - 21600000,
-    updatedAt: Date.now(),
-    order: 3
-  }
-]
-
 export function useNotes() {
-  const [notes, setNotes] = useState<Note[]>(mockNotes)
+  const [notes, setNotes] = useState<Note[]>([])
   const [loading, setLoading] = useState(true)
 
   const loadNotes = useCallback(async () => {
@@ -46,8 +10,7 @@ export function useNotes() {
       const data = await window.electronAPI.getNotes()
       setNotes(data)
     } catch (error) {
-      console.error('Failed to load notes, using mock data:', error)
-      setNotes(mockNotes)
+      console.error('Failed to load notes:', error)
     } finally {
       setLoading(false)
     }

@@ -4,38 +4,39 @@ interface NotesListProps {
   notes: Note[]
   viewMode: 'grid' | 'list'
   selectedNote: Note | null
+  searchQuery?: string
   onSelectNote: (note: Note) => void
   onCreateNote: () => void
-  onTogglePin: (note: Note) => void
-  searchQuery: string
+  onTogglePin?: (id: string) => void
 }
 
 export default function NotesList({
   notes,
   viewMode,
   selectedNote,
+  searchQuery = '',
   onSelectNote,
   onCreateNote,
-  onTogglePin,
-  searchQuery
+  onTogglePin
 }: NotesListProps) {
-
   const highlightText = (text: string, query: string) => {
-    if (!query || !text) return <>{text}</>
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const regex = new RegExp(`(${escapedQuery})`, 'gi')
+    if (!query) return text
+    
+    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi')
     const parts = text.split(regex)
-    return (
-      <>
-        {parts.map((part, index) =>
-          part.toLowerCase() === query.toLowerCase()
-            ? <mark key={index} className="highlight">{part}</mark>
-            : part
-        )}
-      </>
-    )
+    
+    return parts.map((part, index) => {
+      if (part.toLowerCase() === query.toLowerCase()) {
+        return <span key={index} className="highlight">{part}</span>
+      }
+      return part
+    })
   }
 
+  const handlePinClick = (e: React.MouseEvent, noteId: string) => {
+    e.stopPropagation()
+    onTogglePin?.(noteId)
+  }
   if (notes.length === 0) {
     return (
       <div className="notes-container">
@@ -58,12 +59,9 @@ export default function NotesList({
           >
             <div className="note-card-header">
               <div className="note-title">{highlightText(note.title || '无标题', searchQuery)}</div>
-              <button
-                className="pin-btn"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onTogglePin(note)
-                }}
+              <button 
+                className={`pin-btn ${note.isPinned ? 'pinned' : ''}`}
+                onClick={(e) => handlePinClick(e, note.id)}
                 title={note.isPinned ? '取消置顶' : '置顶'}
               >
                 📌

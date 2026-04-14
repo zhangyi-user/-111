@@ -15,6 +15,15 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
   const [color, setColor] = useState<NoteColor>(note.color)
   const [isPinned, setIsPinned] = useState(note.isPinned)
 
+  const getWordCount = (text: string) => {
+    const chineseChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length
+    const englishWords = text.replace(/[\u4e00-\u9fa5]/g, ' ').trim().split(/\s+/).filter(w => w).length
+    return chineseChars + englishWords
+  }
+
+  const charCount = content.length
+  const wordCount = getWordCount(content)
+
   useEffect(() => {
     setTitle(note.title)
     setContent(note.content)
@@ -95,20 +104,21 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
         />
       </div>
 
-      <div className="editor-stats">
-        <span className="stat-item">字数: {(title + content).replace(/\s/g, '').length}</span>
-        <span className="stat-item">字符数: {(title + content).length}</span>
-      </div>
-
-      <div className="color-picker">
-        <span className="color-picker-label">颜色:</span>
-        {colors.map(c => (
-          <button
-            key={c}
-            className={`color-option ${c} ${color === c ? 'active' : ''}`}
-            onClick={() => setColor(c)}
-          />
-        ))}
+      <div className="editor-footer">
+        <div className="word-count">
+          <span>字数: {wordCount}</span>
+          <span>字符: {charCount}</span>
+        </div>
+        <div className="color-picker">
+          <span className="color-picker-label">颜色:</span>
+          {colors.map(c => (
+            <button
+              key={c}
+              className={`color-option ${c} ${color === c ? 'active' : ''}`}
+              onClick={() => setColor(c)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   )
