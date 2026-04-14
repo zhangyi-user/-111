@@ -80,6 +80,13 @@ export default function App() {
     }
   }
 
+  const handleTogglePin = async (note: Note) => {
+    await saveNote({
+      ...note,
+      isPinned: !note.isPinned
+    })
+  }
+
   const fontSizeClass = `font-${settings.fontSize}`
 
   if (isFloatMode) {
@@ -178,6 +185,8 @@ export default function App() {
               setIsEditing(true)
             }}
             onCreateNote={handleCreateNote}
+            onTogglePin={handleTogglePin}
+            searchQuery={searchQuery}
           />
         )}
       </div>
