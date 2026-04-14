@@ -246,6 +246,37 @@ body {
   font-size: 14px;
 }
 
+.pin-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.pin-btn:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.pin-btn.pinned {
+  opacity: 1;
+}
+
+.highlight {
+  background: #ffeb3b;
+  color: #000;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.dark .highlight {
+  background: #f9a825;
+  color: #000;
+}
+
 .note-card-header {
   display: flex;
   justify-content: space-between;
@@ -416,6 +447,35 @@ body {
   gap: 8px;
   padding: 12px 16px;
   border-top: 1px solid var(--color-border);
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.word-count {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.word-count span {
+  padding: 4px 8px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.editor-footer .color-picker {
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  border-top: none;
+  align-items: center;
 }
 
 .color-picker-label {
