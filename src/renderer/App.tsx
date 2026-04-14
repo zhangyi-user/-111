@@ -178,6 +178,8 @@ export default function App() {
               setIsEditing(true)
             }}
             onCreateNote={handleCreateNote}
+            onTogglePin={handleSaveNote}
+            searchQuery={searchQuery}
           />
         )}
       </div>

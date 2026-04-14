@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { Note, NoteColor } from '@shared/types'
 
 interface EditorProps {
@@ -8,6 +8,15 @@ interface EditorProps {
 }
 
 const colors: NoteColor[] = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'gray']
+
+function getCharCount(text: string): number {
+  return text.length
+}
+
+function getWordCount(text: string): number {
+  const cleanText = text.replace(/\s/g, '')
+  return cleanText.length
+}
 
 export default function Editor({ note, onSave, onClose }: EditorProps) {
   const [title, setTitle] = useState(note.title)
@@ -21,6 +30,14 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
     setColor(note.color)
     setIsPinned(note.isPinned)
   }, [note])
+
+  const stats = useMemo(() => {
+    const fullText = title + content
+    return {
+      charCount: getCharCount(fullText),
+      wordCount: getWordCount(fullText)
+    }
+  }, [title, content])
 
   const handleSave = useCallback(() => {
     onSave({
@@ -95,15 +112,22 @@ export default function Editor({ note, onSave, onClose }: EditorProps) {
         />
       </div>
 
-      <div className="color-picker">
-        <span className="color-picker-label">颜色:</span>
-        {colors.map(c => (
-          <button
-            key={c}
-            className={`color-option ${c} ${color === c ? 'active' : ''}`}
-            onClick={() => setColor(c)}
-          />
-        ))}
+      <div className="editor-footer">
+        <div className="color-picker">
+          <span className="color-picker-label">颜色:</span>
+          {colors.map(c => (
+            <button
+              key={c}
+              className={`color-option ${c} ${color === c ? 'active' : ''}`}
+              onClick={() => setColor(c)}
+            />
+          ))}
+        </div>
+        <div className="word-count">
+          <span>字数: {stats.wordCount}</span>
+          <span className="count-separator">|</span>
+          <span>字符: {stats.charCount}</span>
+        </div>
       </div>
     </div>
   )
